@@ -173,11 +173,11 @@ body.dark .spic{background:#242C31}
 .msg.me .mt{text-align:right}
 
 .cv-i{position:absolute;left:0;right:0;bottom:0;height:66px;background:#F0F4F8;border-top:1px solid #EBEEF3;padding:11px 12px}
-.cv-f{position:relative;height:44px;background:#fff;-webkit-border-radius:22px;border-radius:22px;margin-right:108px}
+.cv-f{position:relative;height:44px;background:#fff;-webkit-border-radius:12px;border-radius:12px;margin-right:108px}
 #in{position:absolute;left:16px;right:10px;top:0;height:42px;border:0;outline:0;background:transparent;font-family:inherit;font-size:14.5px;color:#181C1F}
-.cv-s{position:absolute;right:12px;bottom:11px;width:44px;height:44px;line-height:44px;text-align:center;background:#006A6A;color:#fff;font-size:13px;-webkit-border-radius:22px;border-radius:22px;-webkit-transition:-webkit-transform .12s;transition:transform .12s}
+.cv-s{position:absolute;right:12px;bottom:11px;width:44px;height:44px;line-height:44px;text-align:center;background:#006A6A;color:#fff;font-size:13px;-webkit-border-radius:10px;border-radius:10px;-webkit-transition:-webkit-transform .12s;transition:transform .12s}
 .cv-s:active{-webkit-transform:scale(.92);-ms-transform:scale(.92);transform:scale(.92)}
-.cv-img{position:absolute;right:60px;bottom:11px;width:44px;height:44px;line-height:44px;text-align:center;background:#006A6A;color:#fff;font-size:13px;-webkit-border-radius:22px;border-radius:22px;-webkit-transition:-webkit-transform .12s;transition:transform .12s}
+.cv-img{position:absolute;right:60px;bottom:11px;width:44px;height:44px;line-height:44px;text-align:center;background:#006A6A;color:#fff;font-size:17px;-webkit-border-radius:10px;border-radius:10px;-webkit-transition:-webkit-transform .12s;transition:transform .12s}
 .cv-img:active{-webkit-transform:scale(.92);-ms-transform:scale(.92);transform:scale(.92)}
 
 /* 侧滑栏 */
@@ -517,8 +517,8 @@ body.accent-cyan .appbar,body.accent-cyan .cv-h,body.accent-cyan .dw-h,body.acce
   <div class="di act" id="navR" onclick="goHome()"><i class="ico i-recent"><i></i></i>最近</div>
   <div class="di" id="navF" onclick="openList('f')"><i class="ico i-user"></i>好友</div>
   <div class="di" id="navG" onclick="openList('g')"><i class="ico i-users"><i></i></i>群</div>
-  <div class="di" onclick="closeDrawer();openGallery()"><i class="ico i-pic"></i>相册</div>
-  <div class="di" onclick="closeDrawer();openFavPanel()"><i class="ico i-fav"></i>收藏</div>
+  <div class="di" onclick="closeDrawer();openQzAlbums()"><i class="ico i-pic"></i>空间相册</div>
+  <div class="di" onclick="closeDrawer();openGallery()"><i class="ico i-fav"></i>聊天图片</div>
   <div class="dw-hr"></div>
   <div class="di" onclick="closeDrawer();openSet()"><i class="ico i-tune"><i></i><i></i><i></i></i>设置</div>
   <div class="di" onclick="closeDrawer();openDevice()"><i class="ico i-dev"></i>设备</div>
@@ -569,14 +569,22 @@ body.accent-cyan .appbar,body.accent-cyan .cv-h,body.accent-cyan .dw-h,body.acce
 
 <div class="dlg" id="about">
   <div class="dt">关于</div>
-  <div class="dm" id="abMe">OldQQ　版本 1.3.3<br><br>风险告知：<br>· 本应用为第三方非官方客户端，仅供学习与个人研究，请勿用于商业用途。<br>· 使用非官方协议存在账号被限制或封禁的风险，建议使用小号。<br>· 聊天数据经由第三方接口传输，请勿发送敏感个人信息。<br>· 按现状提供，不作任何担保。</div>
+  <div class="dm" id="abMe">OldQQ　版本 1.3.5<br><br>风险告知：<br>· 本应用为第三方非官方客户端，仅供学习与个人研究，请勿用于商业用途。<br>· 使用非官方协议存在账号被限制或封禁的风险，建议使用小号。<br>· 聊天数据经由第三方接口传输，请勿发送敏感个人信息。<br>· 按现状提供，不作任何担保。</div>
   <div class="da"><div class="y" style="width:100%;color:#206487" onclick="closeAbout()">关闭</div></div>
+</div>
+
+<div class="sheet" id="qzsh">
+  <div class="sh-x" onclick="closeQzAlbums()">✕</div>
+  <div class="grab"></div>
+  <div class="sh-t" id="qzTt" onclick="if(qzBack)openQzAlbums()">QQ 空间相册</div>
+  <div class="gal-g" id="qzG"></div>
+  <div class="sh-hint" id="qzHint">读取自己空间的相册（前5册，每册最多50张）</div>
 </div>
 
 <div class="sheet" id="galsh">
   <div class="sh-x" onclick="closeGallery()">✕</div>
   <div class="grab"></div>
-  <div class="sh-t">相册 · 聊天图片</div>
+  <div class="sh-t">聊天图片</div>
   <div class="gal-g" id="galG"></div>
   <div class="sh-hint">汇总各会话收发的图片（最近200张），点击查看大图</div>
 </div>
@@ -681,12 +689,7 @@ window.__qqNotify=function(d){
   if(!d) return;
   if(!notifyAll || (d.k && notifyOff[d.k])) return;
   if(cur && d.k===keyOf(cur.g,cur.id)) return;
-  ntfKey=d.k||null;
-  $('ntfN').innerHTML=esc(d.n||'新消息');
-  $('ntfT').innerHTML=esc(d.t||'');
-  var b=$('ntf'); b.style.display='block';
-  setTimeout(function(){ b.className='on'; },10);
-  ding();
+  /* 横幅已移除：小屏只保留声音/震动/角标（原生侧播放） */
   if(ntfTimer) clearTimeout(ntfTimer);
   ntfTimer=setTimeout(hideNtf,3500);
   syncBadge();
@@ -1383,6 +1386,33 @@ function plusPick(k){
   else openStickers();
 }
 var FAVS=[];
+var QZAL=[], qzBack=0;
+function openQzAlbums(){
+  var s=$('qzsh'); showOvl(1); s.style.display='block'; setTimeout(function(){ s.className='sheet on'; },10);
+  qzBack=0; $('qzTt').innerHTML='QQ 空间相册'; $('qzHint').innerHTML='读取自己空间的相册（前5册，每册最多50张）';
+  var g=$('qzG'); g.innerHTML='<div class="empty" style="padding:26px 0">正在读取空间相册…</div>';
+  ncall('qzalbums',{},function(r){
+    if(!r||!r.ok){ g.innerHTML='<div class="empty" style="padding:26px 0">'+esc((r&&r.err)||'读取失败')+'</div>'; return; }
+    QZAL=r.albums||[];
+    if(!QZAL.length){ g.innerHTML='<div class="empty" style="padding:26px 0">空间里还没有相册</div>'; return; }
+    var h='',i;
+    for(i=0;i<QZAL.length;i++){
+      var a=QZAL[i], cov=a.cover||((a.pics&&a.pics.length)?a.pics[0]:'');
+      h+='<div class="gal-i" style="width:33.3%" onclick="showQzAlbum('+i+')">'+(cov?'<img src="'+esc(cov)+'" alt="">':'<div style="height:72px;background:#D2E5F4;-webkit-border-radius:8px;border-radius:8px"></div>')+'<div class="gal-n">'+esc(a.name)+'('+(a.num||0)+')</div></div>';
+    }
+    g.innerHTML=h;
+  });
+}
+function showQzAlbum(i){
+  var a=QZAL[i]; if(!a) return;
+  qzBack=1; $('qzTt').innerHTML='‹ '+esc(a.name);
+  $('qzHint').innerHTML='点击标题返回相册列表；点图片可保存';
+  var ps=a.pics||[], h='', j;
+  if(!ps.length) h='<div class="empty" style="padding:26px 0;word-break:break-all">该相册暂无照片或未取到'+(a.diag?'<br><span style="font-size:10px">'+esc(a.diag)+'</span>':'')+'</div>';
+  for(j=0;j<ps.length;j++){ h+='<div class="gal-i" onclick="askSaveImage(\''+esc(ps[j])+'\')"><img src="'+esc(ps[j])+'" alt=""></div>'; }
+  $('qzG').innerHTML=h;
+}
+function closeQzAlbums(){ var s=$('qzsh'); if(!s) return; s.className='sheet'; setTimeout(function(){ s.style.display='none'; },270); showOvl(0); }
 function openGallery(){
   var s=$('galsh'); showOvl(1); s.style.display='block'; setTimeout(function(){ s.className='sheet on'; },10);
   var g=$('galG'); g.innerHTML='<div class="empty" style="padding:26px 0">正在汇总聊天图片…</div>';
@@ -1803,7 +1833,7 @@ function enterApp(){
     da.setAttribute('data-l',av(ME.name||titleName));
     da.innerHTML = ME.id ? '<img src="'+avImg(ME.id)+'" alt="" onerror="avFail(this)">' : av(ME.name||titleName);
   }
-  $('abMe').innerHTML='OldQQ　版本 1.3.3<br><br>风险告知：<br>· 本应用为第三方非官方客户端，仅供学习与个人研究，请勿用于商业用途。<br>· 使用非官方协议存在账号被限制或封禁的风险，建议使用小号。<br>· 聊天数据经由第三方接口传输，请勿发送敏感个人信息。<br>· 按现状提供，不作任何担保。';
+  $('abMe').innerHTML='OldQQ　版本 1.3.5<br><br>风险告知：<br>· 本应用为第三方非官方客户端，仅供学习与个人研究，请勿用于商业用途。<br>· 使用非官方协议存在账号被限制或封禁的风险，建议使用小号。<br>· 聊天数据经由第三方接口传输，请勿发送敏感个人信息。<br>· 按现状提供，不作任何担保。';
   loadRecentLocal();
   setNav('r');
   render();

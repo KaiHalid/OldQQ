@@ -41,6 +41,7 @@ cp "$OUT/QQ" "$APP/QQ"
 cp "$ROOT/Info.plist" "$APP/Info.plist"
 cp "$ROOT/src/index.html" "$APP/index.html"
 cp "$ROOT/../LICENSE" "$APP/LICENSE"
+cp "$ROOT/src/ding.wav" "$APP/ding.wav"
 rm -f "$APP"/Icon.png "$APP"/Icon@2x.png "$APP"/Icon-72.png "$APP"/Icon-72@2x.png "$APP"/Icon-Small.png "$APP"/Icon-Small@2x.png "$APP"/iTunesArtwork.png
 for f in "$ROOT"/icons/Icon*.png; do [ -f "$f" ] && cp "$f" "$APP/"; done
 "$TC/ldid" -S "$APP/QQ" || true
