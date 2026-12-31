@@ -178,7 +178,7 @@ int qq_get_messages_result(qq_view data,uint64_t self,uint8_t cookie[1024],unsig
         else if(f.tag==3){if(f.type!=2||f.bytes.size>1024)return 0;copy(cookie,f.bytes.data,f.bytes.size);*cookie_size=f.bytes.size;}
         else if(f.tag==4){if(f.type!=0||f.value>2)return 0;*flag=(unsigned)f.value;}
         else if(f.tag==5&&f.type==2){qq_reader pair={f.bytes.data,f.bytes.size,0,1};qq_field msg;
-            while(qq_pb_next(&pair,&msg))if(msg.tag==4&&msg.type==2){qq_text_message parsed;if(qq_text_message_parse(msg.bytes,self,0,&parsed)&&sink(context,&parsed))return 0;}if(!pair.ok)return 0;}
+            while(qq_pb_next(&pair,&msg))if(msg.tag==4&&msg.type==2){qq_text_message parsed;qq_view mh=pbbytes(msg.bytes,1);unsigned mg=pbbytes(mh,9).size?1:0;if(qq_text_message_parse(msg.bytes,self,mg,&parsed)&&sink(context,&parsed))return 0;}if(!pair.ok)return 0;}
     }return r.ok&&!result;
 }
 int qq_delete_messages_body(qq_view data,uint8_t *out,uint32_t cap,uint32_t *size)

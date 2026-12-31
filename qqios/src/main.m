@@ -1059,6 +1059,59 @@ static void fetchQzoneData(NSString *uid, BOOL selfFlag, NSMutableDictionary *d)
         });
         return;
     }
+    if ([cmd isEqualToString:@"gallery"]) {
+        [cb retain];
+        dispatch_async(_q, ^{
+            @autoreleasepool {
+                NSMutableDictionary *d = [NSMutableDictionary dictionary];
+                NSMutableArray *items = [NSMutableArray array];
+                qq_people *people = (qq_people *)malloc(sizeof(qq_people));
+                uint8_t *kinds = (uint8_t *)malloc(QQ_PEOPLE_MAX);
+                if (people && kinds) {
+                    qq_recent_restore(people, kinds);
+                    unsigned i;
+                    for (i = 0; i < people->count && [items count] < 200; i++) {
+                        qq_messages *msgs = (qq_messages *)malloc(sizeof(qq_messages));
+                        if (!msgs) break;
+                        enum qq_result e = qq_history_cached((int)kinds[i], people->items[i].id, msgs);
+                        if (e == QQ_OK) {
+                            unsigned j;
+                            for (j = 0; j < msgs->count && [items count] < 200; j++) {
+                                NSString *txt = [NSString stringWithUTF8String:msgs->items[j].text];
+                                if (!txt) continue;
+                                NSRange r = [txt rangeOfString:@"[[IMG:"];
+                                while (r.location != NSNotFound && [items count] < 200) {
+                                    NSUInteger st = r.location + 6;
+                                    NSRange end = [txt rangeOfString:@"]]" options:0 range:NSMakeRange(st, [txt length] - st)];
+                                    if (end.location == NSNotFound) break;
+                                    NSString *url = [txt substringWithRange:NSMakeRange(st, end.location - st)];
+                                    NSString *who = [NSString stringWithUTF8String:people->items[i].name];
+                                    [items addObject:[NSDictionary dictionaryWithObjectsAndKeys:
+                                        url, @"u", (who ? who : @""), @"n",
+                                        [NSNumber numberWithInt:(int)kinds[i]], @"g",
+                                        [NSString stringWithUTF8String:people->items[i].id], @"id",
+                                        [NSNumber numberWithUnsignedInt:msgs->items[j].time], @"t", nil]];
+                                    NSUInteger next = end.location + 2;
+                                    if (next >= [txt length]) break;
+                                    r = [txt rangeOfString:@"[[IMG:" options:0 range:NSMakeRange(next, [txt length] - next)];
+                                }
+                            }
+                        }
+                        free(msgs);
+                    }
+                }
+                if (people) free(people);
+                if (kinds) free(kinds);
+                [d setObject:[NSNumber numberWithInt:1] forKey:@"ok"];
+                [d setObject:items forKey:@"items"];
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    [self reply:cb json:J(d)];
+                    [cb release];
+                });
+            }
+        });
+        return;
+    }
     if ([cmd isEqualToString:@"favlist"]) {
         [cb retain];
         dispatch_async(_q, ^{

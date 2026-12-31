@@ -46,6 +46,11 @@ input,textarea{-webkit-user-select:text;-webkit-touch-callout:default}
 .i-info{width:16px;height:16px;border:2px solid currentColor;-webkit-border-radius:8px;border-radius:8px}
 .i-info:before{content:"";position:absolute;left:5px;top:3px;width:2px;height:2px;background:currentColor}
 .i-info:after{content:"";position:absolute;left:5px;top:7px;width:2px;height:4px;background:currentColor}
+.i-pic{width:16px;height:14px;border:2px solid currentColor;-webkit-border-radius:3px;border-radius:3px;margin-top:1px}
+.i-pic:before{content:"";position:absolute;left:2px;top:2px;width:3px;height:3px;background:currentColor;-webkit-border-radius:2px;border-radius:2px}
+.i-pic:after{content:"";position:absolute;left:1px;bottom:1px;width:10px;height:4px;background:currentColor;opacity:.55}
+.i-fav{width:16px;height:16px}
+.i-fav:before{content:"★";position:absolute;left:0;top:-2px;font-size:18px;line-height:18px;color:currentColor}
 .i-user{width:16px;height:16px}
 .i-user:before{content:"";position:absolute;left:4px;top:0;width:4px;height:4px;border:2px solid currentColor;-webkit-border-radius:4px;border-radius:4px}
 .i-user:after{content:"";position:absolute;left:1px;bottom:0;width:10px;height:6px;border:2px solid currentColor;border-bottom:0;-webkit-border-radius:8px 8px 0 0;border-radius:8px 8px 0 0}
@@ -201,6 +206,11 @@ body.dark .spic{background:#242C31}
 .sh-t{font-size:13px;color:#71787E;padding:2px 4px 10px}
 .sh-x{position:absolute;right:12px;top:10px;width:30px;height:30px;line-height:28px;text-align:center;font-size:17px;color:#71787E;background:#EBEEF3;-webkit-border-radius:15px;border-radius:15px;z-index:6;cursor:pointer}
 .sh-x:active{opacity:.65}
+.gal-g{overflow-y:auto;-webkit-overflow-scrolling:touch;max-height:340px;padding:4px 0 8px}
+.gal-g:after{content:"";display:block;clear:both}
+.gal-i{float:left;width:25%;padding:3px;-webkit-box-sizing:border-box;box-sizing:border-box}
+.gal-i img{display:block;width:100%;height:72px;object-fit:cover;background:#D2E5F4;-webkit-border-radius:8px;border-radius:8px}
+.gal-n{font-size:10px;color:#71787E;text-align:center;overflow:hidden;white-space:nowrap;line-height:16px}
 #ntf{position:fixed;left:8px;right:8px;top:6px;z-index:99;background:#1C2428;color:#fff;-webkit-border-radius:12px;border-radius:12px;padding:10px 14px;-webkit-box-shadow:0 6px 20px rgba(0,0,0,.35);box-shadow:0 6px 20px rgba(0,0,0,.35);display:none;opacity:0;-webkit-transition:opacity .22s;transition:opacity .22s}
 #ntf.on{opacity:.96}
 #ntf .ntf-n{font-size:13.5px;font-weight:600;line-height:18px;overflow:hidden;white-space:nowrap}
@@ -241,7 +251,10 @@ body.dark .sres-item{border-color:#242C31}
 .dlg{position:fixed;left:50%;top:50%;width:304px;margin-left:-152px;z-index:78;background:#F6FAFE;-webkit-transform:translateY(-50%);-ms-transform:translateY(-50%);transform:translateY(-50%);-webkit-border-radius:28px;border-radius:28px;overflow:hidden;-webkit-box-shadow:0 8px 28px rgba(0,0,0,.18);box-shadow:0 8px 28px rgba(0,0,0,.18);display:none}
 .dlg.on{display:block;-webkit-animation:pop .2s ease both;animation:pop .2s ease both}
 .dlg.top{z-index:96}
-#addfr{top:46px;-webkit-transform:none;-ms-transform:none;transform:none}
+#addfr{top:46px;width:320px;margin-left:-160px;-webkit-transform:none;-ms-transform:none;transform:none}
+#addfr .dm{padding:12px 18px 18px}
+#afRes{max-height:260px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#afRes .sres{margin-top:10px}
 #addfr.on{-webkit-animation:none;animation:none}
 .dlg .dt{font-size:19px;font-weight:600;padding:22px 20px 0}
 .dlg .dm{font-size:13.5px;color:#41484D;line-height:20px;padding:8px 22px 20px}
@@ -504,6 +517,8 @@ body.accent-cyan .appbar,body.accent-cyan .cv-h,body.accent-cyan .dw-h,body.acce
   <div class="di act" id="navR" onclick="goHome()"><i class="ico i-recent"><i></i></i>最近</div>
   <div class="di" id="navF" onclick="openList('f')"><i class="ico i-user"></i>好友</div>
   <div class="di" id="navG" onclick="openList('g')"><i class="ico i-users"><i></i></i>群</div>
+  <div class="di" onclick="closeDrawer();openGallery()"><i class="ico i-pic"></i>相册</div>
+  <div class="di" onclick="closeDrawer();openFavPanel()"><i class="ico i-fav"></i>收藏</div>
   <div class="dw-hr"></div>
   <div class="di" onclick="closeDrawer();openSet()"><i class="ico i-tune"><i></i><i></i><i></i></i>设置</div>
   <div class="di" onclick="closeDrawer();openDevice()"><i class="ico i-dev"></i>设备</div>
@@ -554,8 +569,24 @@ body.accent-cyan .appbar,body.accent-cyan .cv-h,body.accent-cyan .dw-h,body.acce
 
 <div class="dlg" id="about">
   <div class="dt">关于</div>
-  <div class="dm" id="abMe">OldQQ　版本 1.3.2<br><br>风险告知：<br>· 本应用为第三方非官方客户端，仅供学习与个人研究，请勿用于商业用途。<br>· 使用非官方协议存在账号被限制或封禁的风险，建议使用小号。<br>· 聊天数据经由第三方接口传输，请勿发送敏感个人信息。<br>· 按现状提供，不作任何担保。</div>
+  <div class="dm" id="abMe">OldQQ　版本 1.3.3<br><br>风险告知：<br>· 本应用为第三方非官方客户端，仅供学习与个人研究，请勿用于商业用途。<br>· 使用非官方协议存在账号被限制或封禁的风险，建议使用小号。<br>· 聊天数据经由第三方接口传输，请勿发送敏感个人信息。<br>· 按现状提供，不作任何担保。</div>
   <div class="da"><div class="y" style="width:100%;color:#206487" onclick="closeAbout()">关闭</div></div>
+</div>
+
+<div class="sheet" id="galsh">
+  <div class="sh-x" onclick="closeGallery()">✕</div>
+  <div class="grab"></div>
+  <div class="sh-t">相册 · 聊天图片</div>
+  <div class="gal-g" id="galG"></div>
+  <div class="sh-hint">汇总各会话收发的图片（最近200张），点击查看大图</div>
+</div>
+
+<div class="sheet" id="favsh">
+  <div class="sh-x" onclick="closeFavPanel()">✕</div>
+  <div class="grab"></div>
+  <div class="sh-t">收藏 · QQ 表情</div>
+  <div class="gal-g" id="favG"></div>
+  <div class="sh-hint">云端收藏的表情；进入聊天后可从输入框「+」发送</div>
 </div>
 
 <div class="sheet stk" id="stk">
@@ -1352,6 +1383,32 @@ function plusPick(k){
   else openStickers();
 }
 var FAVS=[];
+function openGallery(){
+  var s=$('galsh'); showOvl(1); s.style.display='block'; setTimeout(function(){ s.className='sheet on'; },10);
+  var g=$('galG'); g.innerHTML='<div class="empty" style="padding:26px 0">正在汇总聊天图片…</div>';
+  ncall('gallery',{},function(r){
+    if(!r||!r.ok){ g.innerHTML='<div class="empty" style="padding:26px 0">读取失败</div>'; return; }
+    var it=r.items||[];
+    if(!it.length){ g.innerHTML='<div class="empty" style="padding:26px 0">还没有聊天图片</div>'; return; }
+    var h='',i;
+    for(i=it.length-1;i>=0;i--){ h+='<div class="gal-i" onclick="askSaveImage(\''+esc(it[i].u)+'\')"><img src="'+esc(it[i].u)+'" alt="" loading="lazy"><div class="gal-n">'+esc(it[i].n||'')+'</div></div>'; }
+    g.innerHTML=h;
+  });
+}
+function closeGallery(){ var s=$('galsh'); if(!s) return; s.className='sheet'; setTimeout(function(){ s.style.display='none'; },270); showOvl(0); }
+function openFavPanel(){
+  var s=$('favsh'); showOvl(1); s.style.display='block'; setTimeout(function(){ s.className='sheet on'; },10);
+  var g=$('favG'); g.innerHTML='<div class="empty" style="padding:26px 0">正在获取 QQ 收藏表情…</div>';
+  ncall('favlist',{},function(r){
+    if(!r||!r.ok){ g.innerHTML='<div class="empty" style="padding:26px 0">'+esc(errText(r))+'</div>'; return; }
+    var it=r.items||[];
+    if(!it.length){ g.innerHTML='<div class="empty" style="padding:26px 0">QQ 收藏里还没有表情</div>'; return; }
+    var h='',i;
+    for(i=0;i<it.length;i++){ h+='<div class="gal-i"><img src="'+esc(it[i].u)+'" alt=""></div>'; }
+    g.innerHTML=h;
+  });
+}
+function closeFavPanel(){ var s=$('favsh'); if(!s) return; s.className='sheet'; setTimeout(function(){ s.style.display='none'; },270); showOvl(0); }
 function openStickers(){
   if(!cur) return;
   var s=$('stk'); showOvl(1); s.style.display='block'; setTimeout(function(){ s.className='sheet stk on'; },10);
@@ -1746,7 +1803,7 @@ function enterApp(){
     da.setAttribute('data-l',av(ME.name||titleName));
     da.innerHTML = ME.id ? '<img src="'+avImg(ME.id)+'" alt="" onerror="avFail(this)">' : av(ME.name||titleName);
   }
-  $('abMe').innerHTML='OldQQ　版本 1.3.2<br><br>风险告知：<br>· 本应用为第三方非官方客户端，仅供学习与个人研究，请勿用于商业用途。<br>· 使用非官方协议存在账号被限制或封禁的风险，建议使用小号。<br>· 聊天数据经由第三方接口传输，请勿发送敏感个人信息。<br>· 按现状提供，不作任何担保。';
+  $('abMe').innerHTML='OldQQ　版本 1.3.3<br><br>风险告知：<br>· 本应用为第三方非官方客户端，仅供学习与个人研究，请勿用于商业用途。<br>· 使用非官方协议存在账号被限制或封禁的风险，建议使用小号。<br>· 聊天数据经由第三方接口传输，请勿发送敏感个人信息。<br>· 按现状提供，不作任何担保。';
   loadRecentLocal();
   setNav('r');
   render();
