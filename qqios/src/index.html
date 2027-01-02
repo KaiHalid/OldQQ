@@ -95,6 +95,14 @@ input,textarea{-webkit-user-select:text;-webkit-touch-callout:default}
 
 /* 列表 */
 .list{position:absolute;left:0;right:0;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#F6FAFE;padding-bottom:14px}
+.i-refresh{width:20px;height:20px;vertical-align:middle}
+.i-refresh svg{display:block;width:20px;height:20px}
+.appbar .ibtn.r{left:auto;right:8px}
+.appbar .ibtn.r.spin .i-refresh svg{-webkit-animation:rfspin .8s linear infinite;animation:rfspin .8s linear infinite}
+@-webkit-keyframes rfspin{from{-webkit-transform:rotate(0)}to{-webkit-transform:rotate(360deg)}}
+@keyframes rfspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.dw-x{position:absolute;right:10px;top:10px;width:30px;height:30px;line-height:28px;text-align:center;font-size:16px;color:#fff;background:rgba(255,255,255,.22);-webkit-border-radius:15px;border-radius:15px;z-index:2}
+.dw-x:active{opacity:.65}
 .r{position:relative;padding:12px 16px;min-height:68px;border-bottom:1px solid #EBEEF3;-webkit-transition:background .18s;transition:background .18s;-webkit-user-select:none;-webkit-touch-callout:none}
 .r:active{background:#EBEEF3}
 .r.slim{min-height:58px;padding:7px 16px}
@@ -181,7 +189,7 @@ body.dark .spic{background:#242C31}
 .cv-img:active{-webkit-transform:scale(.92);-ms-transform:scale(.92);transform:scale(.92)}
 
 /* 侧滑栏 */
-.drawer{position:absolute;left:0;top:0;bottom:0;height:100%;width:280px;z-index:76;background:#F0F4F8;-webkit-border-radius:0 16px 16px 0;border-radius:0 16px 16px 0;-webkit-box-shadow:6px 0 24px rgba(0,0,0,.16);box-shadow:6px 0 24px rgba(0,0,0,.16);-webkit-transform:translateX(-100%);-ms-transform:translateX(-100%);transform:translateX(-100%);-webkit-transition:-webkit-transform .26s cubic-bezier(.2,0,0,1);transition:transform .26s cubic-bezier(.2,0,0,1);display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:20px}
+.drawer{position:absolute;left:0;top:0;bottom:0;height:100%;width:280px;z-index:78;background:#F0F4F8;-webkit-border-radius:0 16px 16px 0;border-radius:0 16px 16px 0;-webkit-box-shadow:6px 0 24px rgba(0,0,0,.16);box-shadow:6px 0 24px rgba(0,0,0,.16);-webkit-transform:translateX(-100%);-ms-transform:translateX(-100%);transform:translateX(-100%);-webkit-transition:-webkit-transform .26s cubic-bezier(.2,0,0,1);transition:transform .26s cubic-bezier(.2,0,0,1);display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:20px}
 .drawer.on{display:block;-webkit-transform:translateX(0);-ms-transform:translateX(0);transform:translateX(0)}
 .dw-h{padding:20px 20px 16px;background:#006A6A}
 .dw-av{float:left;width:44px;height:44px;background:#C6E7FF;color:#004C6B;font-size:15px;font-weight:600;line-height:44px;text-align:center;-webkit-border-radius:22px;border-radius:22px;margin-right:14px}
@@ -447,7 +455,8 @@ body.accent-cyan .appbar,body.accent-cyan .cv-h,body.accent-cyan .dw-h,body.acce
 <div id="app">
   <div class="appbar">
     <a class="ibtn" onclick="openDrawer()"><i class="ico i-menu"><i></i><i></i><i></i></i></a>
-    <div class="tt" id="title">OldQQ</div>
+    <div class="tt" id="title" style="right:56px">OldQQ</div>
+    <a class="ibtn r" id="rfBtn" onclick="manualRefresh()"><i class="i-refresh"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M19.8 10.4A8 8 0 0 0 6.3 6.3"/><path d="M4.2 13.6a8 8 0 0 0 13.5 4.1"/><path d="M6.3 2.7v3.6h3.6" stroke-linejoin="round"/><path d="M17.7 21.3v-3.6h-3.6" stroke-linejoin="round"/></svg></i></a>
   </div>
   <div class="sr"><div class="mg"><i></i></div><input id="kw" placeholder="搜索最近、好友、群"></div>
   <div class="list" id="list" style="top:132px"></div>
@@ -505,6 +514,7 @@ body.accent-cyan .appbar,body.accent-cyan .cv-h,body.accent-cyan .dw-h,body.acce
 
 <!-- 侧滑栏 -->
 <div class="drawer" id="drawer">
+  <div class="dw-x" onclick="closeDrawer()">✕</div>
   <div class="dw-h" onclick="closeDrawer();openMyProfile()">
     <div style="overflow:hidden">
       <div class="dw-av" id="dwAv">Q</div>
@@ -569,7 +579,7 @@ body.accent-cyan .appbar,body.accent-cyan .cv-h,body.accent-cyan .dw-h,body.acce
 
 <div class="dlg" id="about">
   <div class="dt">关于</div>
-  <div class="dm" id="abMe">OldQQ　版本 1.3.5<br><br>风险告知：<br>· 本应用为第三方非官方客户端，仅供学习与个人研究，请勿用于商业用途。<br>· 使用非官方协议存在账号被限制或封禁的风险，建议使用小号。<br>· 聊天数据经由第三方接口传输，请勿发送敏感个人信息。<br>· 按现状提供，不作任何担保。</div>
+  <div class="dm" id="abMe">OldQQ　版本 1.3.6<br><br>风险告知：<br>· 本应用为第三方非官方客户端，仅供学习与个人研究，请勿用于商业用途。<br>· 使用非官方协议存在账号被限制或封禁的风险，建议使用小号。<br>· 聊天数据经由第三方接口传输，请勿发送敏感个人信息。<br>· 按现状提供，不作任何担保。</div>
   <div class="da"><div class="y" style="width:100%;color:#206487" onclick="closeAbout()">关闭</div></div>
 </div>
 
@@ -739,6 +749,26 @@ function keyOf(g,id){return (g?1:0)+':'+id;}
 function recentKey(){return 'qquiR_'+(ME.id||'0');}
 function saveRecentLocal(){try{localStorage.setItem(recentKey(),JSON.stringify(RECENT));}catch(e){}}
 function loadRecentLocal(){try{var a=JSON.parse(localStorage.getItem(recentKey())||'[]');if(a&&a.length){RECENT=a;}}catch(e){}}
+function readMarkKey(){return 'qquiRM_'+(ME.id||'0');}
+function saveReadMark(){try{localStorage.setItem(readMarkKey(),JSON.stringify(readMark));}catch(e){}}
+function loadReadMark(){try{var o=JSON.parse(localStorage.getItem(readMarkKey())||'{}');if(o&&typeof o==='object')readMark=o;}catch(e){}}
+
+/* ---------- 手动刷新 ---------- */
+var rfBusy=0,rfGuard=0;
+function rfSpin(on){var b=$('rfBtn');if(b)b.className='ibtn r'+(on?' spin':'');}
+function manualRefresh(){
+  if(!logged||rfBusy)return;
+  rfBusy=1;rfSpin(1);
+  loadRecent();
+  if(rfGuard)clearTimeout(rfGuard);
+  rfGuard=setTimeout(function(){rfDone(0);},6000);
+}
+function rfDone(ok){
+  if(!rfBusy)return;rfBusy=0;
+  if(rfGuard){clearTimeout(rfGuard);rfGuard=0;}
+  rfSpin(0);
+  snack(ok?'刷新成功':'刷新超时，请重试');
+}
 
 /* ---------- 原生桥 ---------- */
 function ncall(cmd,p,cb){
@@ -888,7 +918,7 @@ function renderDrawer(){}
 /* ---------- 会话 ---------- */
 function openChat(g,id,name){
   cur={g:g?1:0,id:id,name:name};
-  var uk=keyOf(cur.g,cur.id); delete unread[uk];
+  var uk=keyOf(cur.g,cur.id); delete unread[uk]; saveReadMark();
   for(var ui3=0;ui3<RECENT.length;ui3++){ if(keyOf(RECENT[ui3].group,RECENT[ui3].id)===uk){ RECENT[ui3].ur=0; break; } }
   syncBadge();
   $('cvT').innerHTML=esc(name);
@@ -950,7 +980,7 @@ function renderChat(items,scroll){
        +'<div class="mt">'+hhmm(m.time)+'</div></div></div>';
     }
   } else h='<div class="empty">还没有消息</div>';
-  if(cur && items && items.length){ var rmk=keyOf(cur.g,cur.id); var lt=items[items.length-1].time||0; if(lt>(readMark[rmk]||0)) readMark[rmk]=lt; }
+  if(cur && items && items.length){ var rmk=keyOf(cur.g,cur.id); var lt=items[items.length-1].time||0; if(lt>(readMark[rmk]||0)){ readMark[rmk]=lt; saveReadMark(); } }
   var b=$('cvB');
   b.innerHTML=h;
   bindMsgImages(b);
@@ -1009,7 +1039,7 @@ function loadContacts(){
 /* ---------- 最近 ---------- */
 function loadRecent(){
   ncall('recent',{},function(r){
-    if(!r.ok) return;
+    if(!r.ok){ if(rfBusy) rfDone(0); return; }
     var old={}, i;
     for(i=0;i<RECENT.length;i++){ old[keyOf(RECENT[i].group,RECENT[i].id)]=RECENT[i]; }
     var list=[];
@@ -1031,7 +1061,7 @@ function loadRecent(){
   });
 }
 function hydrateRecent(i,resume){
-  if(i>=RECENT.length){ render(); return; }
+  if(i>=RECENT.length){ render(); if(rfBusy) rfDone(1); return; }
   if(!resume && i && i%20===0){ setTimeout(function(){ hydrateRecent(i,1); }, 30); return; }
   var x=RECENT[i];
   ncall('history',{group:x.group,id:x.id},function(r){
@@ -1387,14 +1417,15 @@ function plusPick(k){
 }
 var FAVS=[];
 var QZAL=[], qzBack=0;
+function qzLoginTip(){return '<br><span style="font-size:11px;opacity:.75">若提示登录超时或打不开，请退出后重新扫码登录再试</span>';}
 function openQzAlbums(){
   var s=$('qzsh'); showOvl(1); s.style.display='block'; setTimeout(function(){ s.className='sheet on'; },10);
   qzBack=0; $('qzTt').innerHTML='QQ 空间相册'; $('qzHint').innerHTML='读取自己空间的相册（前5册，每册最多50张）';
   var g=$('qzG'); g.innerHTML='<div class="empty" style="padding:26px 0">正在读取空间相册…</div>';
   ncall('qzalbums',{},function(r){
-    if(!r||!r.ok){ g.innerHTML='<div class="empty" style="padding:26px 0">'+esc((r&&r.err)||'读取失败')+'</div>'; return; }
+    if(!r||!r.ok){ g.innerHTML='<div class="empty" style="padding:26px 0">'+esc((r&&r.err)||'读取失败')+qzLoginTip()+'</div>'; return; }
     QZAL=r.albums||[];
-    if(!QZAL.length){ g.innerHTML='<div class="empty" style="padding:26px 0">空间里还没有相册</div>'; return; }
+    if(!QZAL.length){ g.innerHTML='<div class="empty" style="padding:26px 0">空间里还没有相册'+qzLoginTip()+'</div>'; return; }
     var h='',i;
     for(i=0;i<QZAL.length;i++){
       var a=QZAL[i], cov=a.cover||((a.pics&&a.pics.length)?a.pics[0]:'');
@@ -1406,9 +1437,9 @@ function openQzAlbums(){
 function showQzAlbum(i){
   var a=QZAL[i]; if(!a) return;
   qzBack=1; $('qzTt').innerHTML='‹ '+esc(a.name);
-  $('qzHint').innerHTML='点击标题返回相册列表；点图片可保存';
+  $('qzHint').innerHTML='点击标题返回相册列表；点图片可保存；若打不开请重新扫码登录';
   var ps=a.pics||[], h='', j;
-  if(!ps.length) h='<div class="empty" style="padding:26px 0;word-break:break-all">该相册暂无照片或未取到'+(a.diag?'<br><span style="font-size:10px">'+esc(a.diag)+'</span>':'')+'</div>';
+  if(!ps.length) h='<div class="empty" style="padding:26px 0;word-break:break-all">该相册暂无照片或未取到'+(a.diag?'<br><span style="font-size:10px">'+esc(a.diag)+'</span>':'')+qzLoginTip()+'</div>';
   for(j=0;j<ps.length;j++){ h+='<div class="gal-i" onclick="askSaveImage(\''+esc(ps[j])+'\')"><img src="'+esc(ps[j])+'" alt=""></div>'; }
   $('qzG').innerHTML=h;
 }
@@ -1833,8 +1864,9 @@ function enterApp(){
     da.setAttribute('data-l',av(ME.name||titleName));
     da.innerHTML = ME.id ? '<img src="'+avImg(ME.id)+'" alt="" onerror="avFail(this)">' : av(ME.name||titleName);
   }
-  $('abMe').innerHTML='OldQQ　版本 1.3.5<br><br>风险告知：<br>· 本应用为第三方非官方客户端，仅供学习与个人研究，请勿用于商业用途。<br>· 使用非官方协议存在账号被限制或封禁的风险，建议使用小号。<br>· 聊天数据经由第三方接口传输，请勿发送敏感个人信息。<br>· 按现状提供，不作任何担保。';
+  $('abMe').innerHTML='OldQQ　版本 1.3.6<br><br>风险告知：<br>· 本应用为第三方非官方客户端，仅供学习与个人研究，请勿用于商业用途。<br>· 使用非官方协议存在账号被限制或封禁的风险，建议使用小号。<br>· 聊天数据经由第三方接口传输，请勿发送敏感个人信息。<br>· 按现状提供，不作任何担保。';
   loadRecentLocal();
+  loadReadMark();
   setNav('r');
   render();
   loadContacts();
